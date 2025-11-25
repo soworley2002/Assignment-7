@@ -26,12 +26,13 @@ jobs:
     - name: Install backend dependencies
       run: |
         cd backend
-        npm ci
+        npm install
+
     
     - name: Install frontend dependencies
       run: |
         cd frontend
-        npm ci
+        npm install
     
     - name: Run backend tests
       run: |
