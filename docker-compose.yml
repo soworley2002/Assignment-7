@@ -1,18 +1,21 @@
-version: '3.8'
 services:
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     ports:
       - "5000:5000"
     environment:
       - PORT=5000
 
-  frontend:
-    build:
-      context: ./frontend
-      args:
-        VITE_API_URL: http://localhost:5000
-    ports:
-      - "3000:80"
-    depends_on:
-      - backend
+  # Frontend is served from the backend image (single-port deployment).
+  # If you prefer the standalone nginx frontend, restore the `frontend` service below and remove the frontend build from the backend Dockerfile.
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     args:
+  #       VITE_API_URL: http://localhost:5000
+  #   ports:
+  #     - "3000:80"
+  #   depends_on:
+  #     - backend
