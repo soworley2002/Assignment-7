@@ -96,6 +96,28 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+const path = require('path');
+const fs = require('fs');
+
+// Serve static frontend (if built) from the `public` folder and fallback to index.html for SPA routes
+const staticPath = path.join(__dirname, 'public');
+if (fs.existsSync(staticPath)) {
+  app.use(express.static(staticPath));
+
+  // Fallback to index.html for non-API routes (SPA support)
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(staticPath, 'index.html'));
+  });
+} else {
+  // If no built frontend is present, keep a helpful root JSON endpoint
+  app.get('/', (req, res) => {
+    res.json({
+      message: 'Recipe API running. Use /api/recipes to list recipes or /api/health for status.'
+    });
+  });
+}
+
 // Only start server if not in test environment
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, '0.0.0.0', () => {
